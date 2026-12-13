@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MedSprout Study Hub</title>
+    <meta name="description" content="Free study tools for medical students: pathology MCQs, an OSCE guide and a study desk." />
+    <meta name="theme-color" content="#0b0812" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --ink: #f4eef8;
+        --muted: #c9bdd6;
+        --teal: #4fd1c1;
+        --card: rgba(20, 14, 32, 0.55);
+        --line: rgba(255, 255, 255, 0.12);
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        font-family: Inter, system-ui, sans-serif;
+        color: var(--ink);
+        background: #0b0812 url("./fallback.jpg") center / cover fixed;
+        -webkit-font-smoothing: antialiased;
+      }
+      #bg {
+        position: fixed; inset: 0; width: 100vw; height: 100vh;
+        display: block; z-index: -1; opacity: 0; transition: opacity 1.2s ease;
+      }
+      body.gpu-on #bg { opacity: 1; }
+
+      main {
+        max-width: 760px; margin: 0 auto;
+        padding: max(9vh, 48px) 20px 48px;
+      }
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+        color: var(--teal);
+      }
+      .eyebrow::before {
+        content: ""; width: 8px; height: 8px; border-radius: 50%;
+        background: var(--teal); box-shadow: 0 0 12px var(--teal);
+      }
+      h1 {
+        font-family: Fraunces, Georgia, serif; font-weight: 600;
+        font-size: clamp(40px, 11vw, 72px); line-height: 1.02; letter-spacing: -0.02em;
+        margin: 14px 0 16px; text-wrap: balance;
+      }
+      .lead { font-size: 18px; line-height: 1.55; color: var(--muted); max-width: 34em; margin: 0; }
+      .lead-ar { font-size: 17px; color: var(--muted); margin: 10px 0 0; }
+
+      .grid { display: grid; gap: 14px; margin-top: 40px; }
+      @media (min-width: 700px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+      .card {
+        display: flex; flex-direction: column; gap: 10px;
+        padding: 22px 20px; border-radius: 20px;
+        background: var(--card); border: 1px solid var(--line);
+        backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+        color: inherit; text-decoration: none;
+        transition: transform .2s ease, border-color .2s ease, background .2s ease;
+      }
+      .card:hover, .card:focus-visible { transform: translateY(-3px); border-color: rgba(79, 209, 193, .55); background: rgba(24, 18, 40, .7); outline: none; }
+      .card .icon { font-size: 26px; }
+      .card h2 { font-size: 19px; margin: 0; font-weight: 600; }
+      .card p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); flex: 1; }
+      .card .go { font-size: 14px; font-weight: 600; color: var(--teal); }
+
+      footer {
+        margin-top: 44px; font-size: 13px; line-height: 1.6; color: rgba(201, 189, 214, .75);
+      }
+      footer a { color: var(--teal); }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+
+    <main>
+      <span class="eyebrow">Study hub</span>
+      <h1>Learn medicine one cell at a time.</h1>
+      <p class="lead">Free study tools for medical students: pathology practice questions, an OSCE guide and a study desk, all in one place.</p>
+      <p class="lead-ar" dir="rtl" lang="ar">أدوات دراسة مجانية لطلاب الطب</p>
+
+      <div class="grid">
+        <a class="card" href="https://medsprout.github.io/pathology-mcq-bank/">
+          <span class="icon" aria-hidden="true">🔬</span>
+          <h2>Pathology MCQ Bank</h2>
+          <p>266 exam-style questions on immunopathology, genetic disorders and neoplasia, with Arabic explanations. Training and exam modes.</p>
+          <span class="go">Start practising →</span>
+        </a>
+        <a class="card" href="https://medsprout.github.io/osce-guide/">
+          <span class="icon" aria-hidden="true">🩺</span>
+          <h2>OSCE Guide</h2>
+          <p>Clinical skills prep for the third stage: patient stations, timed sessions, interactive checklists and quiz questions.</p>
+          <span class="go">Open the guide →</span>
+        </a>
+        <a class="card" href="https://medsprout.github.io/med-study-desk/">
+          <span class="icon" aria-hidden="true">📚</span>
+          <h2>Med Study Desk</h2>
+          <p>Study cards, questions and explanations to review topics at your own pace.</p>
+          <span class="go">Go to the desk →</span>
+        </a>
+      </div>
+
+      <footer>
+        Background rendered live on your GPU with <a href="https://github.com/vercel-labs/vgpu">vgpu</a> and WebGPU.
+        Study content was written with AI help and may contain mistakes. It is not medical advice.
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
